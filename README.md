@@ -52,10 +52,10 @@ Local LangGraph + DSPy agent that answers Northwind retail analytics prompts by 
 ## Quality Improvements Applied
 The following improvements have been implemented to enhance output quality with the small local model:
 
-1. **✅ Strict JSON Mode**: Enabled `response_format: {"type": "json_object"}` in DSPy LM configuration to force JSON output and reduce hallucinations.
-2. **✅ Disabled Chain-of-Thought**: Replaced `dspy.ChainOfThought` with `dspy.Predict` in Planner and Synthesizer modules to avoid verbose reasoning that breaks JSON parsing.
-3. **✅ STRICT FORMAT Rules**: Added explicit format rules in all DSPy signatures (Router, Planner, NL→SQL, Synthesizer) with examples and clear constraints (no markdown, no backticks, no extra text).
-4. **✅ Router Stability**: Enhanced RouterSignature with routing examples in docstring to improve routing accuracy.
+1. ** Strict JSON Mode**: Enabled `response_format: {"type": "json_object"}` in DSPy LM configuration to force JSON output and reduce hallucinations.
+2. ** Disabled Chain-of-Thought**: Replaced `dspy.ChainOfThought` with `dspy.Predict` in Planner and Synthesizer modules to avoid verbose reasoning that breaks JSON parsing.
+3. ** STRICT FORMAT Rules**: Added explicit format rules in all DSPy signatures (Router, Planner, NL→SQL, Synthesizer) with examples and clear constraints (no markdown, no backticks, no extra text).
+4. ** Router Stability**: Enhanced RouterSignature with routing examples in docstring to improve routing accuracy.
 
 ## Expected Failures (Acceptable)
 Some outputs may have low quality or failures, which is **expected and acceptable** when using a small local model (Phi-3.5-mini-instruct):
@@ -68,6 +68,6 @@ Some outputs may have low quality or failures, which is **expected and acceptabl
 These failures are documented in the output files and do not indicate fundamental issues with the pipeline architecture.
 
 ## Constraints Compliance
-- ✅ **No external network calls**: All inference runs locally via Ollama (Phi-3.5-mini-instruct). Database and documents are local files.
-- ✅ **Compact prompts (≤1k tokens)**: All DSPy module inputs are limited (schema: ~800 chars, docs: ~400-600 chars, constraints: ~200-400 chars) to keep total prompts well under 1000 tokens.
-- ✅ **Repair bound (≤2 iterations)**: Repair loop is bounded to maximum 2 retry attempts (`max_repairs=2`), enforced in `repair_node`.
+-  **No external network calls**: All inference runs locally via Ollama (Phi-3.5-mini-instruct). Database and documents are local files.
+-  **Compact prompts (≤1k tokens)**: All DSPy module inputs are limited (schema: ~800 chars, docs: ~400-600 chars, constraints: ~200-400 chars) to keep total prompts well under 1000 tokens.
+-  **Repair bound (≤2 iterations)**: Repair loop is bounded to maximum 2 retry attempts (`max_repairs=2`), enforced in `repair_node`.
